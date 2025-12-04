@@ -1,0 +1,83 @@
+commands:
+  # Simple LED commands
+  led_on:
+    action: led_control
+    payload:
+      type: simple
+      value: "on"
+
+  led_off:
+    action: led_control
+    payload:
+      type: simple
+      value: "off"
+
+  led_toggle:
+    action: led_control
+    payload:
+      type: simple
+      value: "toggle"
+
+  # LED brightness with parameter
+  led_brightness:
+    action: led_control
+    payload:
+      type: structured
+      fields:
+        command:
+          type: static
+          value: "brightness"
+        brightness:
+          type: parameter
+          name: brightness
+          data_type: integer
+          required: true
+
+  # More complex example with multiple parameters
+  rgb_control:
+    action: rgb_control
+    payload:
+      type: structured
+      fields:
+        red:
+          type: parameter
+          name: red
+          data_type: integer
+          required: true
+        green:
+          type: parameter
+          name: green
+          data_type: integer
+          required: true
+        blue:
+          type: parameter
+          name: blue
+          data_type: integer
+          required: true
+        transition_time:
+          type: parameter
+          name: transition
+          data_type: integer
+          required: false
+          default: 0
+
+  # Motor control example
+  motor_speed:
+    action: motor_control
+    payload:
+      type: structured
+      fields:
+        mode:
+          type: static
+          value: "speed"
+        speed:
+          type: parameter
+          name: speed
+          data_type: integer
+          required: true
+        direction:
+          type: parameter
+          name: direction
+          data_type: string
+          required: false
+          default: "forward"
